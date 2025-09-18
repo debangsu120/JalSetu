@@ -1,0 +1,22 @@
+{
+  "name": "jalsetu-monorepo",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "npm run dev --prefix jalsetu-backend",
+    "dev:frontend": "npm run dev --prefix jalsetu-ai-frontend",
+    "start": "npm run start --prefix jalsetu-backend"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^9.1.2",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.13"
+  },
+  "dependencies": {
+    "framer-motion": "^12.23.13",
+    "lucide-react": "^0.544.0",
+    "ogl": "^1.0.11",
+    "react-router-dom": "^7.9.1"
+  }
+}

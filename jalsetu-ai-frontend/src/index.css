@@ -1,0 +1,9 @@
+/* Tailwind v4 */
+@import "tailwindcss";
+
+/* Base app styles */
+html, body, #root {
+	height: 100%;
+	background-color: #0f0f0f;
+	color: #fff;
+}
