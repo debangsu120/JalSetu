@@ -1,1 +1,12 @@
-node_modules
+# Ignore all .env files anywhere in the repo
+*.env
+
+# Ignore node_modules
+node_modules/
+
+# Ignore build outputs
+dist/
+build/
+
+# Logs
+*.log
