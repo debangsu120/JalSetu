@@ -65,13 +65,14 @@ export const AuthProvider = ({ children }) => {
         setUser(data.user);
         setToken(data.token);
         localStorage.setItem('token', data.token);
+        localStorage.setItem('userId', data.user.id); // Store user ID for chat sessions
         return { success: true, message: data.message };
       } else {
-        return { success: false, message: data.message };
+        return { success: false, message: data.error || data.message || 'Login failed' };
       }
     } catch (error) {
       console.error('Login error:', error);
-      return { success: false, message: 'Network error. Please try again.' };
+      return { success: false, message: 'Network error. Please check your connection and try again.' };
     }
   };
 
@@ -91,13 +92,14 @@ export const AuthProvider = ({ children }) => {
         setUser(data.user);
         setToken(data.token);
         localStorage.setItem('token', data.token);
+        localStorage.setItem('userId', data.user.id); // Store user ID for chat sessions
         return { success: true, message: data.message };
       } else {
-        return { success: false, message: data.message };
+        return { success: false, message: data.error || data.message || 'Signup failed' };
       }
     } catch (error) {
       console.error('Signup error:', error);
-      return { success: false, message: 'Network error. Please try again.' };
+      return { success: false, message: 'Network error. Please check your connection and try again.' };
     }
   };
 
@@ -105,6 +107,8 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
     setToken(null);
     localStorage.removeItem('token');
+    localStorage.removeItem('userId');
+    localStorage.removeItem('chatSessionId'); // Clear chat session on logout
   };
 
   const value = {

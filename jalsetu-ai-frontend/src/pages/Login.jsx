@@ -1,7 +1,8 @@
 // src/pages/Login.jsx
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
+import { motion } from "framer-motion";
 
 export default function Login() {
   const [formData, setFormData] = useState({
@@ -10,9 +11,17 @@ export default function Login() {
   });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState('');
   
-  const { login } = useAuth();
+  const { login, isAuthenticated } = useAuth();
   const navigate = useNavigate();
+
+  // Redirect if already authenticated
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate('/chat');
+    }
+  }, [isAuthenticated, navigate]);
 
   const handleChange = (e) => {
     setFormData({
@@ -20,6 +29,7 @@ export default function Login() {
       [e.target.name]: e.target.value
     });
     setError(''); // Clear error when user starts typing
+    setSuccess(''); // Clear success message
   };
 
   const handleSubmit = async (e) => {
@@ -30,7 +40,32 @@ export default function Login() {
     const result = await login(formData.email, formData.password);
     
     if (result.success) {
-      navigate('/chat'); // Redirect to chat page after successful login
+      setSuccess('Login successful! Redirecting...');
+      setTimeout(() => {
+        navigate('/chat'); // Redirect to chat page after successful login
+      }, 1000);
+    } else {
+      setError(result.message);
+    }
+    
+    setLoading(false);
+  };
+
+  const handleDemoLogin = async () => {
+    setFormData({
+      email: 'demo@jalsetu.com',
+      password: 'demo123'
+    });
+    setLoading(true);
+    setError('');
+
+    const result = await login('demo@jalsetu.com', 'demo123');
+    
+    if (result.success) {
+      setSuccess('Demo login successful! Redirecting...');
+      setTimeout(() => {
+        navigate('/chat');
+      }, 1000);
     } else {
       setError(result.message);
     }
@@ -39,16 +74,35 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center px-4">
-      <form onSubmit={handleSubmit} className="w-full max-w-md bg-white/5 backdrop-blur-xl rounded-2xl overflow-hidden border border-blue-400/40 shadow-2xl">
+    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center px-4 bg-gradient-to-br from-[#0a0a0a] via-[#0f0f0f] to-[#0a0a0a]">
+      <motion.form 
+        onSubmit={handleSubmit} 
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className="w-full max-w-md bg-white/5 backdrop-blur-xl rounded-2xl overflow-hidden border border-blue-400/40 shadow-2xl">
         <div className="px-8 py-10 md:px-10">
           <h2 className="text-3xl md:text-4xl font-extrabold text-center">Welcome Back!</h2>
           <p className="text-center text-gray-300 mt-3">We missed you, sign in to continue.</p>
 
           {error && (
-            <div className="mt-4 p-3 bg-red-500/20 border border-red-500/40 rounded-lg text-red-200 text-sm">
+            <motion.div 
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mt-4 p-3 bg-red-500/20 border border-red-500/40 rounded-lg text-red-200 text-sm"
+            >
               {error}
-            </div>
+            </motion.div>
+          )}
+
+          {success && (
+            <motion.div 
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mt-4 p-3 bg-green-500/20 border border-green-500/40 rounded-lg text-green-200 text-sm"
+            >
+              {success}
+            </motion.div>
           )}
 
           <div className="mt-8">
@@ -86,6 +140,19 @@ export default function Login() {
             >
               {loading ? 'Signing in...' : "Let's Go"}
             </button>
+            
+            <div className="mt-4 text-center">
+              <span className="text-gray-400 text-sm">or</span>
+            </div>
+            
+            <button 
+              type="button"
+              onClick={handleDemoLogin}
+              disabled={loading}
+              className="w-full mt-4 px-4 py-3 tracking-wide text-white bg-gradient-to-r from-gray-600 to-gray-700 rounded-lg hover:from-gray-700 hover:to-gray-800 focus:outline-none focus:ring-4 focus:ring-gray-400 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {loading ? 'Signing in...' : 'Try Demo Account'}
+            </button>
           </div>
         </div>
 
@@ -94,7 +161,7 @@ export default function Login() {
             Don't have an account? <Link to="/signup" className="font-medium underline">Sign up</Link>
           </div>
         </div>
-      </form>
+      </motion.form>
     </div>
   );
 }

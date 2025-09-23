@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
+import { ChevronDown, User, LogOut } from "lucide-react";
 import {
   Navbar as RBNavbar,
   NavBody,
@@ -16,16 +17,20 @@ import {
 
 function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
   const { user, isAuthenticated, logout } = useAuth();
 
   const navItems = [
     { name: "CHATBOT", link: "/chat" },
     { name: "JALSETU", link: "/" },
+    { name: "Login", link: "/login" },
+    { name: "Signup", link: "/signup" },
   ];
 
   const handleLogout = () => {
     logout();
     setIsMobileMenuOpen(false);
+    setIsProfileDropdownOpen(false);
   };
 
   return (
@@ -40,19 +45,48 @@ function Navbar() {
         <div className="hidden lg:flex items-center gap-3">
           {isAuthenticated ? (
             <>
-              <span className="text-white/70 text-sm">Welcome, {user?.name}</span>
               <Link to="/chat" className="px-5 py-2.5 rounded-md border border-white/20 bg-gradient-to-r from-cyan-500/20 to-blue-600/20 text-white hover:from-cyan-500/30 hover:to-blue-600/30 transition">TRY JALSETU AI</Link>
-              <button 
-                onClick={handleLogout}
-                className="px-4 py-2 rounded-md border border-red-500/20 bg-red-500/10 text-red-300 hover:bg-red-500/20 transition"
-              >
-                Logout
-              </button>
+              
+              {/* User Profile Dropdown */}
+              <div className="relative">
+                <button
+                  onClick={() => setIsProfileDropdownOpen(!isProfileDropdownOpen)}
+                  className="flex items-center gap-2 px-3 py-2 rounded-md border border-white/10 bg-white/5 text-white/90 hover:bg-white/10 transition"
+                >
+                  <User size={16} />
+                  <span className="text-sm">{user?.name}</span>
+                  <ChevronDown size={14} className={`transition-transform ${isProfileDropdownOpen ? 'rotate-180' : ''}`} />
+                </button>
+                
+                {isProfileDropdownOpen && (
+                  <div className="absolute right-0 mt-2 w-48 rounded-lg bg-[#1a1a1a] border border-white/10 shadow-lg z-50 overflow-hidden">
+                    <div className="px-4 py-3 border-b border-white/10">
+                      <p className="text-sm font-medium text-white">{user?.name}</p>
+                      <p className="text-xs text-gray-400">{user?.email}</p>
+                    </div>
+                    <button
+                      onClick={handleLogout}
+                      className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-300 hover:bg-red-500/10 transition-colors"
+                    >
+                      <LogOut size={14} />
+                      Logout
+                    </button>
+                  </div>
+                )}
+              </div>
+              
+              {/* Click outside to close dropdown */}
+              {isProfileDropdownOpen && (
+                <div
+                  className="fixed inset-0 z-40"
+                  onClick={() => setIsProfileDropdownOpen(false)}
+                />
+              )}
             </>
           ) : (
             <>
-              <Link to="/login" className="px-4 py-2 rounded-md border border-white/10 bg-white/5 text-white/90 hover:bg-white/10 transition">Login</Link>
-              <Link to="/signup" className="px-4 py-2 rounded-md border border-white/10 bg-white/5 text-white/90 hover:bg-white/10 transition">Signup</Link>
+              
+              
               <Link to="/chat" className="px-5 py-2.5 rounded-md border border-white/20 bg-gradient-to-r from-cyan-500/20 to-blue-600/20 text-white hover:from-cyan-500/30 hover:to-blue-600/30 transition">TRY JALSETU AI</Link>
             </>
           )}

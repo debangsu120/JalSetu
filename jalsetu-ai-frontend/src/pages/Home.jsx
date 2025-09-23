@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import Plasma from "../components/Plasma";
+import Plasma from "../components/PlasmaNew";
 
 function Home() {
   const prefersReducedMotion = useReducedMotion();
@@ -41,10 +41,10 @@ function Home() {
   return (
     <div className="relative min-h-[calc(100vh-80px)] overflow-hidden">
       {/* Plasma Background covering hero */}
-      <div className="absolute inset-0 -z-20">
-        <div style={{ width: "100%", height: "100%", position: "relative" }}>
+      <div className="absolute inset-0 z-0">
+        <div style={{ width: '100%', height: '100%', position: 'relative' }}>
           <Plasma 
-            color="#ff6b35"
+            color="#2B65EC"
             speed={0.6}
             direction="forward"
             scale={1.1}
@@ -54,8 +54,6 @@ function Home() {
         </div>
       </div>
 
-      {/* Dark Overlay for readability */}
-      <div className="absolute inset-0 bg-black/50 -z-10"></div>
 
       {/* Main Content */}
       <div className="relative z-10 flex flex-col items-center justify-center min-h-[calc(100vh-80px)] px-6 text-center">
@@ -83,6 +81,7 @@ function Home() {
             textShadow:
               "0 0 22px rgba(59, 130, 246, 0.22), 0 0 40px rgba(59, 130, 246, 0.08)",
             filter: "drop-shadow(0 3px 6px rgba(0,0,0,0.28))",
+            WebkitTextStroke: "1px rgba(255, 255, 255, 0.3)",
           }}
         >
           JALSETU AI

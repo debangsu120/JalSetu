@@ -8,11 +8,11 @@ export default function Hero() {
       <div className="absolute inset-0 -z-10">
         <div style={{ width: '100%', height: '100%', position: 'relative' }}>
           <Plasma 
-            color="#ff6b35"
-            speed={0.6}
+            color="#06b6d4"
+            speed={0.5}
             direction="forward"
-            scale={1.1}
-            opacity={0.8}
+            scale={1.0}
+            opacity={0.7}
             mouseInteractive={false}
           />
         </div>
@@ -49,6 +49,7 @@ export default function Hero() {
             textShadow:
               "2px 6px 12px rgba(0,0,0,0.35), 0 0 20px rgba(59,130,246,0.20), 0 0 40px rgba(59,130,246,0.08)",
             filter: "drop-shadow(0 4px 8px rgba(0,0,0,0.3))",
+            WebkitTextStroke: "1px rgba(255, 255, 255, 0.3)",
           }}
         >
           JALSETU AI

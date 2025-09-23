@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import { Renderer, Program, Mesh, Triangle } from 'ogl';
-import './Plasma.css';
 
 const hexToRgb = hex => {
 	const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
@@ -99,18 +98,23 @@ export const Plasma = ({
 
 		const directionMultiplier = direction === 'reverse' ? -1.0 : 1.0;
 
-		const renderer = new Renderer({
-			webgl: 2,
-			alpha: true,
-			antialias: false,
-			dpr: Math.min(window.devicePixelRatio || 1, 2)
-		});
-		const gl = renderer.gl;
-		const canvas = gl.canvas;
-		canvas.style.display = 'block';
-		canvas.style.width = '100%';
-		canvas.style.height = '100%';
-		containerRef.current.appendChild(canvas);
+		try {
+			const renderer = new Renderer({
+				webgl: 2,
+				alpha: true,
+				antialias: false,
+				dpr: Math.min(window.devicePixelRatio || 1, 2)
+			});
+			const gl = renderer.gl;
+			const canvas = gl.canvas;
+			canvas.style.display = 'block';
+			canvas.style.width = '100%';
+			canvas.style.height = '100%';
+			canvas.style.position = 'absolute';
+			canvas.style.top = '0';
+			canvas.style.left = '0';
+			canvas.style.zIndex = '1';
+			containerRef.current.appendChild(canvas);
 
 		const geometry = new Triangle(gl);
 
@@ -189,9 +193,25 @@ export const Plasma = ({
 				console.warn('Canvas already removed from container');
 			}
 		};
+		} catch (error) {
+			console.error('WebGL initialization failed:', error);
+			// Fallback: show a simple colored div
+			const fallbackDiv = document.createElement('div');
+			fallbackDiv.style.width = '100%';
+			fallbackDiv.style.height = '100%';
+			fallbackDiv.style.background = `linear-gradient(45deg, ${color}, transparent)`;
+			fallbackDiv.style.opacity = opacity.toString();
+			containerRef.current.appendChild(fallbackDiv);
+			
+			return () => {
+				try {
+					containerRef.current?.removeChild(fallbackDiv);
+				} catch {}
+			};
+		}
 	}, [color, speed, direction, scale, opacity, mouseInteractive]);
 
-	return <div ref={containerRef} className="plasma-container" />;
+	return <div ref={containerRef} className="w-full h-full overflow-hidden relative" />;
 };
 
 export default Plasma;

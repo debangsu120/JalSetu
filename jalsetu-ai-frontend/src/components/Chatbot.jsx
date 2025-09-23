@@ -24,7 +24,7 @@ export default function Chatbot() {
         { text: "Fetching groundwater insights for you 🌊...", sender: "bot" }
       ]);
       setLoading(false);
-    }, 1200);
+    }, 1000);
   };
 
   return (
